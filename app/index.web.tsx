@@ -43,7 +43,7 @@ export default function BirthdayLetter() {
             <p>Deng Yiwei：</p>
             <h1>生日快乐呀！🎂</h1>
             <p>北京下雪啦 ❄️ 希望北京的雪能带走你的烦恼～</p>
-            <p>愿你在新的一年里，开心的日子再多一点呀！</p>
+            <p>愿你在新的一年里，<br />多一点散步看雪的闲心，<br />多几个能自然醒的早晨～</p>
             <footer>Sha Long<small>于新加坡</small></footer>
           </div>
           <aside>信纸摄影　<a href="https://news.pku.edu.cn/info/7921/3345791.htm">北京大学融媒体中心《燕园初雪》</a><br />背景摄影　<a href="https://commons.wikimedia.org/wiki/File:Summer_Palace,_Beijing_during_winter.JPG">Paul Louis</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a></aside>
