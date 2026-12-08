@@ -1,3 +1,4 @@
+@font-face { font-family: 'Ma Shan Zheng'; src: url('/fonts/mashanzheng.ttf'); font-display: swap; }
 @font-face { font-family: 'Long Cang'; src: url('/fonts/longcang-wishes.ttf'); font-display: swap; }
 @font-face { font-family: 'Caveat'; src: url('/fonts/caveat.ttf'); font-display: swap; }
 @font-face { font-family: 'LXGW WenKai TC'; src: url('/fonts/lxgwwenkaitc.ttf'); font-display: swap; }
@@ -120,3 +121,4 @@
 .letter-body h1 { font-size: 34px; font-weight: 400; }
 .letter-body small { font-family: inherit; font-size: 19px; }
 .letter-body footer { font-size: 29px; }
+.birthday-wishes { font-family: 'Ma Shan Zheng', 'LXGW WenKai TC', cursive; }
