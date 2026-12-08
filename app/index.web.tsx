@@ -1,12 +1,32 @@
+import { useState } from 'react';
 import Head from 'expo-router/head';
 import '../assets/letter.css';
 
 export default function BirthdayLetter() {
+  const [opening, setOpening] = useState(false);
+
   return (
     <main className="mailbox" lang="zh-CN">
       <Head><title>一封来自新加坡的生日信</title></Head>
-      <details className="birthday">
-        <summary aria-label="打开或合上寄给 Deng Yiwei 的生日信">
+      <div className="winter-scene" aria-hidden="true">
+        <div className="snow far" /><div className="snow near" />
+      </div>
+      <details className={opening ? 'birthday opening' : 'birthday'}>
+        <summary
+          onClick={(event) => {
+            const envelope = event.currentTarget.closest('details');
+            if (envelope?.open || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            event.preventDefault();
+            setOpening(true);
+          }}
+          onAnimationEnd={(event) => {
+            if (event.animationName !== 'withdraw' || !opening) return;
+            const envelope = event.currentTarget.closest('details');
+            if (envelope) envelope.open = true;
+            setOpening(false);
+          }}
+          aria-label="打开或合上寄给 Deng Yiwei 的生日信">
+          <span className="insert" aria-hidden="true" />
           <span className="flap" aria-hidden="true" />
           <span className="sender">寄自　新加坡 · Sha Long</span>
           <span className="postmark" aria-hidden="true">SINGAPORE<br />✈<br />AIR MAIL</span>

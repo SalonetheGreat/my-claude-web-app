@@ -52,3 +52,55 @@
   .birthday[open] .flap { display: none; }
   .stationery { animation: none; }
 }
+
+/* The landscape stays in place as the reader scrolls the sheet. */
+.mailbox { isolation: isolate; }
+.winter-scene {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #20394b50, #586c7530 50%, #162e4080),
+    url('/beijing-winter.jpg') center 52% / cover no-repeat;
+}
+.snow {
+  position: absolute; inset: -150px -90px 0;
+  background-image: radial-gradient(circle at 18px 23px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 94px 72px, #fff 1.5px, transparent 2.6px),
+    radial-gradient(circle at 131px 115px, #fff 1px, transparent 2px);
+  background-size: 173px 143px; animation: snowfall 9s linear infinite; opacity: .7;
+}
+.snow.near { background-size: 263px 207px; inset: -210px -90px 0; animation: snowfall-near 6.8s linear infinite; opacity: .82; filter: blur(.55px); }
+@keyframes snowfall { to { transform: translate(36px,143px); background-position-x: -36px; } }
+@keyframes snowfall-near { to { transform: translate(54px,207px); background-position-x: -54px; } }
+.birthday { position: relative; }
+.birthday:not([open]) summary {
+  border-radius: 4px; transform: rotate(-2deg);
+  background: repeating-linear-gradient(0deg, transparent 0 2px, #80683b08 2px 3px), linear-gradient(125deg,#fff9eb,#ebddc3);
+  box-shadow: 1px 22px 50px #112b3a55, 1px 4px 9px #24374038;
+}
+.birthday:not([open]) summary::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 5px; opacity: .7;
+  background: repeating-linear-gradient(125deg,#a45b50 0 11px,#efe6d6 11px 21px,#526d7b 21px 32px,#efe6d6 32px 42px);
+}
+.flap { background: linear-gradient(162deg,#f6ebd7,#e2cfa9); }
+.postmark { transform: rotate(12deg); outline: 1px dashed #74939b; outline-offset: 3px; }
+.recipient { letter-spacing: -.035em; }
+.recipient small { letter-spacing: .24em; margin-bottom: 3px; }
+.open-label { color: #664839; padding-bottom: 2px; }
+.insert { display: none; }
+.opening summary { animation: withdraw 1.25s ease-in both; }
+.opening .flap { animation: peel .56s ease-in-out both; }
+.opening .insert {
+  display: block; position: absolute; inset: 5% 5% 18%; z-index: -1;
+  border: 8px solid #fffaf0; border-radius: 2px; box-shadow: 0 2px 8px #25394338;
+  background: url('/beijing-winter.jpg') center / cover; animation: slide-out .7s .38s both;
+}
+@keyframes peel { to { transform: rotateX(165deg); opacity: .4; } }
+@keyframes slide-out { from { transform: translateY(0) scale(.94); opacity: 0; } to { transform: translateY(-65%) rotate(2deg); opacity: 1; } }
+@keyframes withdraw { 0%,75% { opacity: 1; } 100% { opacity: 0; transform: translateY(20px) rotate(0); } }
+.birthday[open] .flap { display: none; }
+.birthday[open] summary .close-label { padding: 5px 12px; background: #fff9eeed; color: #34484e; border-radius: 15px; }
+.stationery { transform-origin: top; border-radius: 2px; box-shadow: 0 16px 55px #18334448; }
+.letter-body { animation: emerge .65s .15s both; }
+@media (prefers-reduced-motion: reduce) {
+  .snow, .opening summary, .opening .flap, .opening .insert, .letter-body { animation-duration: .001s; animation-delay: 0s; animation-iteration-count: 1; }
+  .snow { display: none; }
+}
