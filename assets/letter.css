@@ -1,0 +1,54 @@
+.mailbox {
+  position: fixed; inset: 0; overflow: auto; display: grid;
+  background: radial-gradient(ellipse at 32% 20%, #f3f5f2, #dce5e6 80%);
+  color: #34484e; font-family: Georgia, "Songti SC", SimSun, serif;
+}
+.birthday { width: min(88vw, 560px); margin: auto; padding: 32px 0; }
+.birthday summary {
+  isolation: isolate; display: block; position: relative; box-sizing: border-box;
+  min-height: 246px; aspect-ratio: 1.95; cursor: pointer; list-style: none;
+  background: linear-gradient(158deg, #fffaf0, #ede6d7); border: 1px solid #cec7b9;
+  box-shadow: 0 18px 44px #36494e25, 0 2px 4px #36494e18; border-radius: 3px;
+  perspective: 650px;
+}
+.birthday summary::-webkit-details-marker { display: none; }
+.birthday summary:focus-visible { outline: 3px solid #477786; outline-offset: 5px; }
+.flap {
+  position: absolute; inset: 0; z-index: -1; transform-origin: top;
+  clip-path: polygon(0 0, 100% 0, 50% 58%); background: linear-gradient(#faf4e7, #e4d9c5);
+}
+.sender, .open-label, .close-label, .recipient small, .stationery figcaption, .stationery aside, .letter-body small {
+  font: 12px/1.6 system-ui, sans-serif; letter-spacing: .06em;
+}
+.sender { position: absolute; top: 9%; left: 6%; }
+.postmark {
+  position: absolute; right: 6%; top: 7%; border: 3px double #78969e;
+  color: #607f89; border-radius: 50%; width: 60px; height: 60px;
+  display: grid; place-content: center; text-align: center; transform: rotate(11deg);
+  font: bold 9px/1.25 Georgia, serif; letter-spacing: .08em;
+}
+.recipient { position: absolute; top: 46%; left: 12%; font-size: clamp(29px, 6vw, 42px); }
+.recipient small, .letter-body small { display: block; }
+.recipient em { font-size: 15px; font-style: normal; }
+.open-label { position: absolute; bottom: 8%; right: 7%; border-bottom: 1px solid #9aabae; }
+.close-label { display: none; }
+.birthday[open] summary { min-height: 34px; aspect-ratio: auto; background: none; border: none; box-shadow: none; }
+.birthday[open] summary span { display: none; }
+.birthday[open] summary .close-label { display: inline; }
+.birthday[open] .flap { display: block; height: 170px; animation: unfold .35s ease-in both; }
+.stationery { background: #fffcf5; padding: clamp(14px, 4vw, 25px); box-shadow: 0 10px 36px #34484e26; animation: emerge .65s ease-out both; }
+.stationery figure { margin: 0; }
+.stationery img { width: 100%; height: auto; display: block; }
+.stationery figcaption { margin-top: 5px; color: #657378; }
+.letter-body { padding: 6px clamp(4px, 3vw, 20px) 12px; font-size: 17px; line-height: 1.85; }
+.letter-body p { margin: .8em 0; }
+.letter-body h1 { font-size: 29px; font-weight: 500; margin: .45em 0; }
+.letter-body footer { text-align: right; font-size: 22px; margin-top: 22px; }
+.stationery aside { font-size: 10px; color: #606d72; }
+.stationery a { color: inherit; }
+@keyframes emerge { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes unfold { to { transform: rotateX(95deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .birthday[open] .flap { display: none; }
+  .stationery { animation: none; }
+}
