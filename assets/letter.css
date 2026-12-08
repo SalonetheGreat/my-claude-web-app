@@ -1,7 +1,9 @@
+@font-face { font-family: 'Caveat'; src: url('/fonts/caveat.ttf'); font-display: swap; }
+@font-face { font-family: 'LXGW WenKai TC'; src: url('/fonts/lxgwwenkaitc.ttf'); font-display: swap; }
 .mailbox {
   position: fixed; inset: 0; overflow: auto; display: grid;
   background: radial-gradient(ellipse at 32% 20%, #f3f5f2, #dce5e6 80%);
-  color: #34484e; font-family: Georgia, "Songti SC", SimSun, serif;
+  color: #34484e; font-family: "LXGW WenKai TC", system-ui, sans-serif;
 }
 .birthday { width: min(88vw, 560px); margin: auto; padding: 32px 0; }
 .birthday summary {
@@ -104,3 +106,9 @@
   .snow, .opening summary, .opening .flap, .opening .insert, .letter-body { animation-duration: .001s; animation-delay: 0s; animation-iteration-count: 1; }
   .snow { display: none; }
 }
+.recipient, .letter-body footer {
+  font-family: 'Caveat', 'LXGW WenKai TC', system-ui, sans-serif;
+  letter-spacing: .01em;
+}
+.letter-body { font-size: 19px; }
+.letter-body footer { font-size: 29px; }
