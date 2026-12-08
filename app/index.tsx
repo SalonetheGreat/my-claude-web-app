@@ -4,7 +4,7 @@ import { Link } from 'expo-router';
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>My Claude Web App</Text>
+      <Text style={styles.title}>Hello, world! 你好，世界！</Text>
       <Text style={styles.subtitle}>
         A playground built with Expo (React Native), running on iOS, Android & Web.
       </Text>
