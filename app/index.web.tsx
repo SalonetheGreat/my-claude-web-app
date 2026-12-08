@@ -36,8 +36,8 @@ export default function BirthdayLetter() {
         </summary>
         <article className="stationery">
           <figure>
-            <img src="/beijing-winter.jpg" width="772" height="512" alt="北京颐和园的昆明湖上飘着雪，远处是覆雪的亭子。" />
-            <figcaption>北京 · 颐和园</figcaption>
+            <img src="/weiming-snow.webp" width="1080" height="1440" alt="博雅塔隐在未名湖畔的风雪和树影中。" />
+            <figcaption>北京大学 · 未名湖畔</figcaption>
           </figure>
           <div className="letter-body">
             <p>Deng Yiwei：</p>
@@ -46,7 +46,7 @@ export default function BirthdayLetter() {
             <p>愿你在新的一年里，开心的日子多一点。</p>
             <footer>Sha Long<small>于新加坡</small></footer>
           </div>
-          <aside>摄影 <a href="https://commons.wikimedia.org/wiki/File:Summer_Palace,_Beijing_during_winter.JPG">Paul Louis</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a></aside>
+          <aside>图片来源　<a href="https://news.pku.edu.cn/info/7921/3345791.htm">北京大学融媒体中心《燕园初雪》</a></aside>
         </article>
       </details>
     </main>

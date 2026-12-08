@@ -38,7 +38,7 @@
 .birthday[open] .flap { display: block; height: 170px; animation: unfold .35s ease-in both; }
 .stationery { background: #fffcf5; padding: clamp(14px, 4vw, 25px); box-shadow: 0 10px 36px #34484e26; animation: emerge .65s ease-out both; }
 .stationery figure { margin: 0; }
-.stationery img { width: 100%; height: auto; display: block; }
+.stationery img { width: 100%; height: clamp(200px, 34vh, 320px); object-fit: cover; object-position: center 28%; display: block; }
 .stationery figcaption { margin-top: 5px; color: #657378; }
 .letter-body { padding: 6px clamp(4px, 3vw, 20px) 12px; font-size: 17px; line-height: 1.85; }
 .letter-body p { margin: .8em 0; }
@@ -58,7 +58,7 @@
 .winter-scene {
   position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
   background: linear-gradient(180deg, #20394b50, #586c7530 50%, #162e4080),
-    url('/beijing-winter.jpg') center 52% / cover no-repeat;
+    url('/weiming-snow.webp') center 30% / cover no-repeat;
 }
 .snow {
   position: absolute; inset: -150px -90px 0;
@@ -91,7 +91,7 @@
 .opening .insert {
   display: block; position: absolute; inset: 5% 5% 18%; z-index: -1;
   border: 8px solid #fffaf0; border-radius: 2px; box-shadow: 0 2px 8px #25394338;
-  background: url('/beijing-winter.jpg') center / cover; animation: slide-out .7s .38s both;
+  background: url('/weiming-snow.webp') center / cover; animation: slide-out .7s .38s both;
 }
 @keyframes peel { to { transform: rotateX(165deg); opacity: .4; } }
 @keyframes slide-out { from { transform: translateY(0) scale(.94); opacity: 0; } to { transform: translateY(-65%) rotate(2deg); opacity: 1; } }
