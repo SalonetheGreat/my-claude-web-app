@@ -122,3 +122,10 @@
 .letter-body small { font-family: inherit; font-size: 19px; }
 .letter-body footer { font-size: 29px; }
 .birthday-wishes { font-family: 'Ma Shan Zheng', 'LXGW WenKai TC', cursive; }
+
+.birthday[open] summary { width: fit-content; }
+.music-switch {
+  position: absolute; top: 32px; right: 0; cursor: pointer;
+  border: 0; border-radius: 15px; padding: 5px 12px;
+  background: #fff9eeed; color: #34484e; font: 12px/1.6 system-ui, sans-serif;
+}

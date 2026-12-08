@@ -1,9 +1,59 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Head from 'expo-router/head';
 import '../assets/letter.css';
 
 export default function BirthdayLetter() {
   const [opening, setOpening] = useState(false);
+
+  const audio = useRef<AudioContext | null>(null);
+  const decoded = useRef<Promise<AudioBuffer> | null>(null);
+  const voice = useRef<AudioBufferSourceNode | null>(null);
+  const generation = useRef(0);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
+
+  function stopMusic() {
+    generation.current++;
+    voice.current?.stop();
+    voice.current = null;
+    setPlaying(false);
+  }
+
+  async function playMusic() {
+    const request = ++generation.current;
+    try {
+      const ctx = audio.current ??= new AudioContext();
+      const ready = ctx.resume();
+      decoded.current ??= fetch('/lakeside-piano.wav')
+        .then(response => {
+          if (!response.ok) throw new Error('Music unavailable');
+          return response.arrayBuffer();
+        })
+        .then(bytes => ctx.decodeAudioData(bytes))
+        .catch(error => { decoded.current = null; throw error; });
+      const [buffer] = await Promise.all([decoded.current, ready]);
+      if (request !== generation.current || voice.current) return;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.35, ctx.currentTime + 1.4);
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      source.connect(gain).connect(ctx.destination);
+      source.onended = () => { source.disconnect(); gain.disconnect(); };
+      source.start();
+      voice.current = source;
+      setPlaying(true);
+    } catch {
+      if (request === generation.current) setPlaying(false);
+    }
+  }
+
+  useEffect(() => () => {
+    generation.current++;
+    voice.current?.stop();
+    void audio.current?.close();
+  }, []);
 
   return (
     <main className="mailbox" lang="zh-CN">
@@ -15,7 +65,10 @@ export default function BirthdayLetter() {
         <summary
           onClick={(event) => {
             const envelope = event.currentTarget.closest('details');
-            if (envelope?.open || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (envelope?.open) { stopMusic(); return; }
+            if (opening) { event.preventDefault(); return; }
+            if (!muted) void playMusic();
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             event.preventDefault();
             setOpening(true);
           }}
@@ -34,6 +87,11 @@ export default function BirthdayLetter() {
           <span className="open-label">轻点拆信</span>
           <span className="close-label">‹　收起信件</span>
         </summary>
+        <button type="button" className="music-switch" onClick={() => {
+          setMuted(playing);
+          if (playing) stopMusic();
+          else void playMusic();
+        }}>{playing ? '♫ 静音' : '♪ 播放音乐'}</button>
         <article className="stationery">
           <figure>
             <img src="/weiming-snow.webp" width="1080" height="1440" alt="博雅塔隐在未名湖畔的风雪和树影中。" />
