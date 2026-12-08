@@ -58,7 +58,7 @@
 .winter-scene {
   position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
   background: linear-gradient(180deg, #20394b50, #586c7530 50%, #162e4080),
-    url('/weiming-snow.webp') center 30% / cover no-repeat;
+    url('/beijing-winter.jpg') center 52% / cover no-repeat;
 }
 .snow {
   position: absolute; inset: -150px -90px 0;
